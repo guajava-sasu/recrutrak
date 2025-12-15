@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,42 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        {/* Header */}
+        <header className="bg-white shadow-sm border-b border-blue-100">
+          <div className="container mx-auto px-4 py-6">
+            <div className="flex items-center justify-between">
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">
+                RecruTrak
+              </h1>
+              <nav className="flex gap-4">
+                <Link
+                  href="/recruteurs"
+                  className="px-4 py-2 text-blue-600 hover:text-blue-800 font-medium transition-colors"
+                >
+                  Recruteurs
+                </Link>
+                <Link
+                  href="/missions"
+                  className="px-4 py-2 text-green-600 hover:text-green-800 font-medium transition-colors"
+                >
+                  Missions
+                </Link>
+              </nav>
+            </div>
+          </div>
+        </header>
+        <div className="">{children}</div>
+     
+
+        {/* Footer */}
+        <footer className="bg-white border-t border-gray-200 mt-20">
+          <div className="container mx-auto px-4 py-8 text-center text-gray-600">
+            <p>
+              &copy; 2025 RecruTrak - Gérez vos opportunités professionnelles
+              efficacement
+            </p>
+          </div>
+        </footer>
       </body>
     </html>
   );
